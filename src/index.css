@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+:root {
+  /* Colors */
+  --primary-deep: hsl(158, 65%, 12%);      /* Rich deep forest green */
+  --primary-green: hsl(158, 65%, 18%);     /* Main emerald green */
+  --primary-light: hsl(158, 30%, 94%);     /* Sage tint */
+  --primary-glow: hsl(158, 65%, 25%);      /* Vibrant green */
+  
+  --accent-gold: hsl(41, 68%, 51%);        /* Radiant gold */
+  --accent-gold-dark: hsl(38, 70%, 40%);   /* Rich bronze gold */
+  --accent-gold-light: hsl(43, 75%, 92%);  /* Champagne tint */
+  
+  --bg-cream: hsl(40, 28%, 98%);           /* Warm premium background */
+  --bg-pure: hsl(0, 0%, 100%);             /* Clean card background */
+  --bg-dark-card: hsl(158, 60%, 8%);       /* Dark green card for dashboard */
+  
+  --text-dark: hsl(210, 30%, 12%);         /* Contrast text */
+  --text-muted: hsl(210, 12%, 40%);        /* Soft text */
+  --text-light: hsl(0, 0%, 95%);           /* Light text */
+  
+  /* Layout and sizes */
+  --font-heading: 'Outfit', 'Playfair Display', 'Noto Sans Devanagari', serif;
+  --font-body: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 2px 8px rgba(12, 38, 28, 0.04);
+  --shadow-md: 0 8px 24px rgba(12, 38, 28, 0.08);
+  --shadow-lg: 0 16px 48px rgba(12, 38, 28, 0.12);
+  --shadow-gold: 0 8px 30px rgba(197, 168, 128, 0.25);
+  
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  --max-width: 1280px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--primary-deep);
+}
+
+p {
+  color: var(--text-muted);
+}
+
+/* Common Components & Classes */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--primary-green);
+  color: var(--bg-cream);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(19, 78, 58, 0.25);
+}
+
+.btn-accent {
+  background-color: var(--accent-gold);
+  color: var(--primary-deep);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-gold-dark);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--primary-deep);
+  border: 2px solid var(--primary-green);
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.btn-outline-white {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-outline-white:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: white;
+  transform: translateY(-2px);
+}
+
+/* Glassmorphic Cards */
+.card {
+  background: var(--bg-pure);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(19, 78, 58, 0.05);
+  box-shadow: var(--shadow-sm);
+  padding: 2rem;
+  transition: var(--transition-bounce);
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(197, 168, 128, 0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGold {
+  0% { box-shadow: 0 0 0 0 rgba(197, 168, 128, 0.4); }
+  70% { box-shadow: 0 0 0 12px rgba(197, 168, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(197, 168, 128, 0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-green);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-glow);
+}
+
+/* Hindi text styles to add specific flavor if needed */
+.lang-hi {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  letter-spacing: 0;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.green-gradient-bg {
+  background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary-green) 100%);
+}
+
+.section-padding {
+  padding: 6rem 0;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 4rem 0;
+  }
+}
